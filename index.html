@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>想一想遊戲街</title>
-<meta name="claude:search" content="繁體中文課堂小遊戲的入口頁，像一條有兩間店的插畫街。可以選擇媒體識讀遊戲「查證報攤」或賽局理論遊戲「期末存活戰」。黃、藍、紅的扁平插畫風格，手機與電腦都能用。">
+<meta name="claude:search" content="繁體中文課堂小遊戲的入口頁，像一條有兩間店的插畫街。可以選擇媒體識讀遊戲「查證報攤」或賽局理論遊戲「期末存活戰」。下方有兩台街機顯示前十名排行榜。黃、藍、紅的扁平插畫風格，手機與電腦都能用。">
 <meta name="description" content="兩個手機就能玩的課堂小遊戲：查證報攤、期末存活戰。">
 <meta property="og:title" content="想一想遊戲街">
 <meta property="og:description" content="查證報攤、期末存活戰，選一間進去玩。">
@@ -24,6 +24,7 @@ main p{margin:10px 0 20px;max-width:30em}
 .go{margin-top:auto;align-self:flex-start;font-weight:900;padding:11px 22px;border-radius:12px;background:#d13523;color:#fff}
 a+a .go{background:#ffd02e;color:#14193a}a:hover .go{text-decoration:underline;text-underline-offset:4px}
 main a:focus-visible{outline:5px solid #d13523;outline-offset:-9px}main a+a:focus-visible{outline-color:#ffd02e}
+#machines{max-width:none;background:#0f1330;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),440px));justify-content:center;gap:12px 40px;padding:36px 16px 52px;border-bottom:10px solid #14193a}#machines h2{grid-column:1/-1;color:#ffd02e;text-align:center}#machines>div{width:100%}
 footer{padding:24px 16px 40px;max-width:1240px;margin:auto;font-size:15px}
 @media(max-width:640px){main{grid-template-columns:1fr}.pic{height:auto}.pic svg{height:auto}}
 </style>
@@ -64,6 +65,15 @@ footer{padding:24px 16px 40px;max-width:1240px;margin:auto;font-size:15px}
 <rect x="452" y="262" width="34" height="58" rx="6" fill="#14193a"></rect><path d="M604 278h40l-6 50h-28z" fill="#fffdf4"></path><path d="M600 272h48v10h-48z" fill="#c9203c"></path><text x="58" y="190" font-size="30" font-weight="900" fill="#fffdf4">Zzz</text>
 <text x="266" y="376" text-anchor="middle" font-size="24" font-weight="900" fill="#14193a">你</text></svg></div><h2>期末存活戰</h2><p>隊友擺爛、全班猜數字、室友不倒垃圾。三個校園難題，看看你怎麼選、誰會坑你。</p><span class="go">去撐過期末</span></a>
 </main>
-<footer>遊戲進度只存在你自己的瀏覽器，不會上傳。</footer>
+<section id="machines"><h2>街頭排行榜</h2><div id="m1"></div><div id="m2"></div></section>
+<footer>遊戲進度存在你自己的瀏覽器。只有在破關後留名時，名字和分數才會送到排行榜。</footer>
+<script src="arcade.js"></script>
+<script>
+{
+const a=window.Arcade;
+a?.mount(document.getElementById('m1'),{game:'media',title:'查證報攤 前十名',hint:'四關都拿到星星，就能留名。'});
+a?.mount(document.getElementById('m2'),{game:'theory',title:'期末存活戰 前十名',hint:'三關都玩完，就能留名。'});
+}
+</script>
 </body>
 </html>
