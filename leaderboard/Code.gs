@@ -19,14 +19,14 @@ function cleanName(s) {
 }
 
 // 每個名字只留最高分；同分時先達成的排前面
-function topTen(rows, game) {
+function topFive(rows, game) {
   const seen = {};
   return rows
     .filter(r => r[1] === game && r[2] !== '' && String(r[4]).trim() === '')
     .map(r => ({ name: String(r[2]), score: Number(r[3]), t: new Date(r[0]).getTime() }))
     .sort((a, b) => b.score - a.score || a.t - b.t)
     .filter(r => { const k = '_' + r.name.toLowerCase(); if (seen[k]) return false; seen[k] = true; return true; })
-    .slice(0, 10)
+    .slice(0, 5)
     .map(r => ({ name: r.name, score: r.score }));
 }
 
@@ -42,7 +42,7 @@ function reply(o) {
 function doGet(e) {
   const game = e && e.parameter && e.parameter.game;
   if (GAMES.indexOf(game) < 0) return reply({ ok: false, error: 'game' });
-  return reply({ ok: true, top: topTen(readRows(SpreadsheetApp.getActive().getSheetByName(SHEET)), game) });
+  return reply({ ok: true, top: topFive(readRows(SpreadsheetApp.getActive().getSheetByName(SHEET)), game) });
 }
 
 function doPost(e) {
@@ -60,6 +60,6 @@ function doPost(e) {
     sh.getRange(row, 3).setNumberFormat('@');
     sh.getRange(row, 1, 1, 5).setValues([[new Date(), d.game, name, d.score, '']]);
     SpreadsheetApp.flush();
-    return reply({ ok: true, top: topTen(readRows(sh), d.game) });
+    return reply({ ok: true, top: topFive(readRows(sh), d.game) });
   } finally { lock.releaseLock(); }
 }

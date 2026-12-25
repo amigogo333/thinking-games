@@ -14,7 +14,7 @@ const clean = s => [...String(s).normalize('NFC').replace(/[^\p{L}\p{M}\p{N} _.-
 const top = rows => {
   const seen = new Set();
   return [...rows].sort((a, b) => b.score - a.score || a.t - b.t)
-    .filter(r => { const k = r.name.toLowerCase(); return !seen.has(k) && seen.add(k); }).slice(0, 10);
+    .filter(r => { const k = r.name.toLowerCase(); return !seen.has(k) && seen.add(k); }).slice(0, 5);
 };
 async function call(url, opt) {
   const c = new AbortController(), timer = setTimeout(() => c.abort(), 20000);
@@ -71,7 +71,7 @@ function mount(el, { game, title, score, hint }) {
   const sentKey = 'arcade-sent-' + game, can = Number.isInteger(score);
   let sent = store.get(sentKey, null);
   const show = rows => {
-    const li = Array.from({ length: 10 }, (_, i) => {
+    const li = Array.from({ length: 5 }, (_, i) => {
       const r = rows[i], x = document.createElement('li');
       x.innerHTML = '<i></i><span></span><b></b>';
       x.children[0].textContent = i + 1;
@@ -103,7 +103,7 @@ function mount(el, { game, title, score, hint }) {
       sent = { name, score }; store.set(sentKey, sent);
       show(rows); idle();
       const n = rows.findIndex(r => r.name.toLowerCase() === name.toLowerCase());
-      say(n < 0 ? `已記錄。這次沒進前十名，第十名是 ${rows[9]?.score ?? 0} 分。`
+      say(n < 0 ? `已記錄。這次沒進前五名，第五名是 ${rows[4]?.score ?? 0} 分。`
         : rows[n].score > score ? `你目前第 ${n + 1} 名。榜上留的是你之前的最高分 ${rows[n].score}。` : `上榜了！你是第 ${n + 1} 名。`);
     } catch (err) {
       b.disabled = false;
