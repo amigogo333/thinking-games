@@ -1,16 +1,28 @@
-// 想一想遊戲街排行榜。貼到 Google 試算表的「擴充功能 → Apps Script」。
+// 想一想遊戲街排行榜。貼到 script.google.com 的新專案，或試算表的「擴充功能 → Apps Script」。
 // 先執行一次 setup，再部署成網頁應用程式。
 const SHEET = '排行榜';
 const GAMES = ['media', 'theory'];
 // 名字含有這些字就拒收，可以自己增減
 const BLOCK = ['幹你', '操你', '他媽', '你媽', '雞掰', '機掰', '白癡', '智障', '去死', '牛逼', '低能兒', '滴能兒', '白吃', '萊爾校長', 'fuck', 'shit', 'bitch'];
 
+// 從試算表開啟時用那份試算表；獨立專案則自動建立一份，並記住它
+function book() {
+  const active = SpreadsheetApp.getActive();
+  if (active) return active;
+  const props = PropertiesService.getScriptProperties(), id = props.getProperty('SHEET_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  const ss = SpreadsheetApp.create('遊戲街排行榜');
+  props.setProperty('SHEET_ID', ss.getId());
+  return ss;
+}
+
 function setup() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = book();
   const sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);
   if (!sh.getLastRow()) sh.appendRow(['時間', '遊戲', '名字', '分數', '隱藏（填任何字就不顯示）']);
   sh.setFrozenRows(1);
   sh.getRange('C:C').setNumberFormat('@');
+  console.log('設定完成，試算表在這裡：' + ss.getUrl());
 }
 
 function cleanName(s) {
@@ -42,7 +54,7 @@ function reply(o) {
 function doGet(e) {
   const game = e && e.parameter && e.parameter.game;
   if (GAMES.indexOf(game) < 0) return reply({ ok: false, error: 'game' });
-  return reply({ ok: true, top: topFive(readRows(SpreadsheetApp.getActive().getSheetByName(SHEET)), game) });
+  return reply({ ok: true, top: topFive(readRows(book().getSheetByName(SHEET)), game) });
 }
 
 function doPost(e) {
@@ -55,7 +67,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) return reply({ ok: false, error: 'busy' });
   try {
-    const sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
+    const sh = book().getSheetByName(SHEET);
     const row = sh.getLastRow() + 1;
     sh.getRange(row, 3).setNumberFormat('@');
     sh.getRange(row, 1, 1, 5).setValues([[new Date(), d.game, name, d.score, '']]);

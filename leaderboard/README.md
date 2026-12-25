@@ -1,8 +1,8 @@
 # 排行榜設定
 
-1. 開一份新的 Google 試算表，選「擴充功能 → Apps Script」。
+1. 到 [script.google.com](https://script.google.com) 按「新專案」。（也可以從試算表的「擴充功能 → Apps Script」進入。如果出現「無法開啟這個檔案」，多半是同時登入多個 Google 帳號，請改用無痕視窗，只登入一個帳號。）
 2. 刪掉原本的內容，貼上 `Code.gs`，存檔。
-3. 上方函式選 `setup`，按「執行」並授權。試算表會多一頁「排行榜」。
+3. 上方函式選 `setup`，按「執行」並授權。獨立專案會自動在你的雲端硬碟建立「遊戲街排行榜」試算表，執行記錄裡有連結。
 4. 「部署 → 新增部署作業 → 網頁應用程式」：執行身分選「我」，存取權選「所有人」。
 5. 複製 `https://script.google.com/macros/s/…/exec` 網址，貼到 `arcade.js` 的 `BOARD_URL`。
 
