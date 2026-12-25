@@ -3,7 +3,7 @@
 const SHEET = '排行榜';
 const GAMES = ['media', 'theory'];
 // 名字含有這些字就拒收，可以自己增減
-const BLOCK = ['幹你', '操你', '他媽', '你媽', '雞掰', '機掰', '白癡', '智障', '去死', 'fuck', 'shit', 'bitch'];
+const BLOCK = ['幹你', '操你', '他媽', '你媽', '雞掰', '機掰', '白癡', '智障', '去死', '牛逼', '低能兒', '滴能兒', '白吃', '萊爾校長', 'fuck', 'shit', 'bitch'];
 
 function setup() {
   const ss = SpreadsheetApp.getActive();
